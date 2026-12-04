@@ -19,13 +19,40 @@ Platine 70 × 70 × 1,6 mm, Rückseite vollflächig Masse.
 
 ## DXF-Inhalt
 
-- Layer `COPPER_TOP`: geschlossene Kontur aus Patch, Inset-Schlitzen und Speiseleitung
-- Layer `BOARD_OUTLINE`: Platinenkontur 70 × 70 mm
-- Ursprung unten links, Einheit mm. Die Leitung endet bei x = 35 mm, y = 0 an der Kante.
+| Layer | Inhalt | Altium-Layer |
+|---|---|---|
+| `BOARD_OUTLINE` | Platinenkontur 70 × 70 mm | Mechanical 4 → Board Shape |
+| `COPPER_TOP` | Patch + Inset + Leitung, zwei Masse-Pads für die SMA-Beinchen | Top Layer (als Region) |
+| `MASK_TOP` | Lötstopp-Öffnung am Leitungsende (7 × 4,5 mm) | Top Solder |
+| `MASK_BOT` | dieselbe Öffnung unten für die unteren Beinchen | Bottom Solder |
+| `VIAS` | Markierung der vier Masse-Vias | Mechanical 7 (nur Referenz) |
 
+Ursprung unten links, Einheit mm. Die Leitung endet bei x = 35 mm, y = 0 an der Kante.
 Erzeugt mit [`dxf/erzeuge_dxf.py`](dxf/erzeuge_dxf.py).
 
 ## SMA-Buchse
 
-Cinch (Johnson) **142-0701-801**, End-Launch/Board-Edge, für 0,062" (1,57 mm) Platinen,
-0–18 GHz. Mouser: 530-142-0701-801.
+**BAT Wireless BWSMA-KE-P001** (LCSC C496550), Edge-Mount, 0–6 GHz, ca. 0,21 \$/Stück.
+Damit kann die Buchse zusammen mit den Platinen bei JLCPCB/LCSC bestellt werden.
+
+Maße aus der Zeichnung im Datenblatt (Kap. 4): Flansch 6,5 mm, Mittelstift Ø 0,95 mm,
+Beinchen 0,9 mm breit und 4 mm lang, Innenkanten 4,2 mm / Außenkanten 6,0 mm auseinander
+(Beinchenmitte ±2,55 mm), Spalt zwischen den Beinchenreihen 1,7 mm → passt auf 1,6-mm-Platinen.
+Mittelstift und zwei Beinchen liegen auf der Oberseite, die anderen zwei auf der Massefläche.
+
+Footprint direkt im Layout statt als Bibliotheksbauteil:
+
+- Masse-Pads oben: 1,2 × 7 mm bei x = 35 ± 2,55 mm, Abstand zur Leitung 0,41 mm
+- je zwei Vias (Bohrung 0,3 mm, Ø 0,6 mm) bei y = 5,2 und 6,4 mm verbinden sie mit der Massefläche
+- Lötstopp oben und unten auf den ersten 4,5 mm offen
+
+Die Masse-Pads so dicht an der Leitung bilden kurz eine koplanare Leitung; bei 2,45 GHz
+und 4,5 mm Länge ist die Stoßstelle vernachlässigbar.
+
+Vorher geplant war die Cinch 142-0701-801 (Mouser 530-142-0701-801). Für sie gibt es
+keine vollständige Maßzeichnung und keinen Altium-Footprint, deshalb der Wechsel.
+
+## Altium
+
+Projekt `Patch_2G45`, je Variante ein PcbDoc (`Patch_L27p8_SMA`, `Patch_L28p5_SMA`,
+`Patch_L29p2_SMA`). DRC: 0 Verletzungen (Standardregeln, Abstand 0,254 mm).

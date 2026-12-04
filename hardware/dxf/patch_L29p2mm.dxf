@@ -445,7 +445,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461378.899513889
+2461379.743287037
   9
 $TDUCREATE
  40
@@ -453,7 +453,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461378.899513889
+2461379.743287037
   9
 $TDUUPDATE
  40
@@ -505,7 +505,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-36
+41
   9
 $SURFTAB1
  70
@@ -885,11 +885,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{B21D851F-FEC6-4A5F-BA0F-BAD61AB9E13A}
+{B8D7AC07-F346-4E89-9808-A1AB56B8310A}
   9
 $VERSIONGUID
   2
-{488494B1-6AC8-4D7D-9C2A-280A1639E8B6}
+{00E8CA22-CE98-46B7-B788-EA924E06C25C}
   9
 $EXTNAMES
 290
@@ -1315,7 +1315,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-4
+7
   0
 LAYER
   5
@@ -1373,7 +1373,7 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-COPPER_TOP
+BOARD_OUTLINE
  70
 0
  62
@@ -1395,7 +1395,73 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-BOARD_OUTLINE
+COPPER_TOP
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+31
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+MASK_TOP
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+32
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+MASK_BOT
+ 70
+0
+ 62
+7
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+33
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+VIAS
  70
 0
  62
@@ -1507,7 +1573,7 @@ ACAD
   0
 APPID
   5
-33
+3E
 330
 3
 100
@@ -1521,7 +1587,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-34
+3F
 330
 3
 100
@@ -1815,7 +1881,39 @@ ENTITIES
   0
 LWPOLYLINE
   5
-31
+34
+330
+17
+100
+AcDbEntity
+  8
+BOARD_OUTLINE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 10
+70.0
+ 20
+0.0
+ 10
+70.0
+ 20
+70.0
+ 10
+0.0
+ 20
+70.0
+  0
+LWPOLYLINE
+  5
+35
 330
 17
 100
@@ -1879,13 +1977,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-32
+36
 330
 17
 100
 AcDbEntity
   8
-BOARD_OUTLINE
+COPPER_TOP
 100
 AcDbPolyline
  90
@@ -1893,21 +1991,197 @@ AcDbPolyline
  70
 1
  10
-0.0
+31.85
  20
 0.0
  10
-70.0
+33.050000000000004
  20
 0.0
  10
-70.0
+33.050000000000004
  20
-70.0
+7.0
  10
-0.0
+31.85
  20
-70.0
+7.0
+  0
+LWPOLYLINE
+  5
+37
+330
+17
+100
+AcDbEntity
+  8
+COPPER_TOP
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+36.949999999999996
+ 20
+0.0
+ 10
+38.15
+ 20
+0.0
+ 10
+38.15
+ 20
+7.0
+ 10
+36.949999999999996
+ 20
+7.0
+  0
+LWPOLYLINE
+  5
+38
+330
+17
+100
+AcDbEntity
+  8
+MASK_TOP
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+31.5
+ 20
+0.0
+ 10
+38.5
+ 20
+0.0
+ 10
+38.5
+ 20
+4.5
+ 10
+31.5
+ 20
+4.5
+  0
+LWPOLYLINE
+  5
+39
+330
+17
+100
+AcDbEntity
+  8
+MASK_BOT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+31.5
+ 20
+0.0
+ 10
+38.5
+ 20
+0.0
+ 10
+38.5
+ 20
+4.5
+ 10
+31.5
+ 20
+4.5
+  0
+CIRCLE
+  5
+3A
+330
+17
+100
+AcDbEntity
+  8
+VIAS
+100
+AcDbCircle
+ 10
+32.45
+ 20
+5.2
+ 30
+0.0
+ 40
+0.3
+  0
+CIRCLE
+  5
+3B
+330
+17
+100
+AcDbEntity
+  8
+VIAS
+100
+AcDbCircle
+ 10
+32.45
+ 20
+6.4
+ 30
+0.0
+ 40
+0.3
+  0
+CIRCLE
+  5
+3C
+330
+17
+100
+AcDbEntity
+  8
+VIAS
+100
+AcDbCircle
+ 10
+37.55
+ 20
+5.2
+ 30
+0.0
+ 40
+0.3
+  0
+CIRCLE
+  5
+3D
+330
+17
+100
+AcDbEntity
+  8
+VIAS
+100
+AcDbCircle
+ 10
+37.55
+ 20
+6.4
+ 30
+0.0
+ 40
+0.3
   0
 ENDSEC
   0
@@ -2899,7 +3173,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-35
+40
   0
 DICTIONARYVAR
   5
@@ -2911,11 +3185,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-03T20:35:18.873612+00:00
+1.4.5 @ 2026-12-04T16:50:20.169218+00:00
   0
 DICTIONARYVAR
   5
-35
+40
 330
 2D
 100
@@ -2923,7 +3197,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-03T20:35:18.874586+00:00
+1.4.5 @ 2026-12-04T16:50:20.170414+00:00
   0
 ENDSEC
   0
