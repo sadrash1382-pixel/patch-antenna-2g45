@@ -56,3 +56,24 @@ keine vollständige Maßzeichnung und keinen Altium-Footprint, deshalb der Wechs
 
 Projekt `Patch_2G45`, je Variante ein PcbDoc (`Patch_L27p8_SMA`, `Patch_L28p5_SMA`,
 `Patch_L29p2_SMA`). DRC: 0 Verletzungen (Standardregeln, Abstand 0,254 mm).
+
+## Fertigungsdaten (JLCPCB)
+
+[`gerber/erzeuge_gerber.py`](gerber/erzeuge_gerber.py) schreibt aus derselben Geometrie
+Gerber (RS-274X, mm) und Excellon-Bohrdaten, je Variante ein ZIP:
+`gerber/Patch_L27p8_JLCPCB.zip`, `…L28p5…`, `…L29p2…`.
+
+| Datei | Inhalt |
+|---|---|
+| `.GTL` | Top Copper: Patch + Leitung, Masse-Pads, Via-Ringe |
+| `.GBL` | Bottom Copper: Massefläche (0,3 mm von der Kante, an der Buchse bis zur Kante) |
+| `.GTS` / `.GBS` | Lötstopp-Öffnung am Anschluss (Vias abgedeckt) |
+| `.GTO` | Beschriftung `PATCH 2.45GHz L=…` |
+| `.GKO` | Platinenkontur 70 × 70 mm |
+| `.DRL` | 4 Vias, 0,3 mm, durchkontaktiert |
+
+Bestellparameter: 2 Lagen, FR-4, 1,6 mm, 1 oz Cu, 70 × 70 mm, 5 Stück je Variante.
+Buchsen separat bei LCSC: C496550 (BWSMA-KE-P001).
+
+Die Gerber kommen aus dem Skript statt aus dem Altium-Export, sind aber dieselbe Geometrie
+wie in den `Patch_L…_SMA.PcbDoc` (Patchflächen identisch: 1082,15 / 1107,11 / 1132,07 mm²).
