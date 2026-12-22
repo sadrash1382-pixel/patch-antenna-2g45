@@ -4,7 +4,7 @@ Rechteckige Mikrostreifen-Patchantenne mit Inset-Speisung für das 2,4-GHz-ISM-B
 von der Entwurfsrechnung über die 3D-Feldsimulation in **CST Studio Suite** bis zur
 Fertigung als Leiterplatte und zur Messung am Netzwerkanalysator.
 
-> Status: 🟡 Simulation abgeschlossen – Layout, Fertigung und Messung offen
+> Status: 🟢 Gefertigt und gemessen – Plots aus den Rohdaten und zweite Iteration offen
 
 ![CST-Modell](docs/img/cst_modell.png)
 
@@ -25,8 +25,8 @@ Abweichungen zwischen Rechnung, Simulation und Messung werden deutlich sichtbar.
 
 1. **Entwurfsrechnung** mit dem Transmission-Line-Modell → [`calc/patch_design.py`](calc/patch_design.py)
 2. **Feldsimulation** in CST (Zeitbereichslöser), Abgleich von Länge und Inset-Tiefe → [`docs/simulation.md`](docs/simulation.md)
-3. **Layout** und Fertigung (offen)
-4. **Messung** von $S_{11}$ am VNA, Vergleich mit der Simulation (offen)
+3. **Layout** in Altium, Fertigung bei JLCPCB in drei Längenvarianten → [`hardware/`](hardware/)
+4. **Messung** von $S_{11}$ am VNA (R&S ZNL6), Vergleich mit der Simulation → [`docs/messung.md`](docs/messung.md)
 
 ## Ergebnisse der Simulation
 
@@ -50,19 +50,41 @@ Mit den Maßen aus der Handrechnung lag die simulierte Resonanz bei 2,42 GHz
 korrigieren. Die Inset-Tiefe weicht dagegen um über 2 mm vom $\cos^2$-Modell ab und
 wurde per Parameter-Sweep bestimmt.
 
+## Ergebnisse der Messung
+
+Gemessen am R&S ZNL6 nach 1-Port-OSM-Kalibrierung, 2 … 3 GHz.
+
+| | L = 29,2 mm | L = 28,5 mm | L = 27,8 mm |
+|---|---|---|---|
+| Fertigungscharge | hell | hell | dunkel |
+| Resonanzfrequenz | 2,301 GHz | 2,351 GHz | **2,441 GHz** |
+| $S_{11}$ am Minimum | −21 dB | −21 dB | −13,5 dB |
+| Bandbreite ($S_{11}$ < −10 dB) | 40 MHz | 40 MHz | 34 MHz (2,426 … 2,460 GHz) |
+| Abweichung zur Simulation | −3,9 % | −4,0 % | −2,7 % |
+
+- **Ziel erreicht:** Die Variante L = 27,8 mm deckt 2,45 GHz mit $S_{11}$ < −10 dB ab.
+- **Die Anpassung sitzt:** 43 … 46 Ω bei Resonanz (Simulation 51 Ω), −21 dB.
+- **Das FR-4 hat ein höheres $\varepsilon_r$:** Aus der Messung folgen effektiv 4,68 statt
+  der 4,3 aus der CST-Bibliothek, die Resonanz liegt dadurch 4 % zu tief.
+- **Zwei Fertigungschargen:** Die Variante 27,8 mm kam mit anderer Lötstoppmaske und
+  verhält sich wie ein um etwa 3 % kleineres $\varepsilon_r$. Varianten gehören deshalb
+  auf einen gemeinsamen Nutzen.
+
+<!-- TODO: Plot S11 Messung vs. Simulation -->
+
 ## Ordner
 
 ```
 calc/          Entwurfsrechnung (Python)
 simulation/    CST-Exporte und Auswerteskript
-hardware/      Layout und Fertigungsdaten (offen)
-measurements/  VNA-Messungen (offen)
+hardware/      Layout und Fertigungsdaten
+measurements/  VNA-Messungen
 docs/          Dokumentation und Bilder
 ```
 
 ## Werkzeuge
 
-CST Studio Suite 2026 (Learning Edition) · Python (NumPy, SciPy, Matplotlib) · Altium Designer
+CST Studio Suite 2026 (Learning Edition) · Python (NumPy, SciPy, Matplotlib) · Altium Designer · R&S ZNL6
 
 ## Lizenz
 

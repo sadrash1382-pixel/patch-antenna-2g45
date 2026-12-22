@@ -77,3 +77,11 @@ Buchsen separat bei LCSC: C496550 (BWSMA-KE-P001).
 
 Die Gerber kommen aus dem Skript statt aus dem Altium-Export, sind aber dieselbe Geometrie
 wie in den `Patch_L…_SMA.PcbDoc` (Patchflächen identisch: 1082,15 / 1107,11 / 1132,07 mm²).
+
+## Erfahrung aus der Fertigung
+
+Die drei Varianten wurden als getrennte Designs bestellt und kamen aus zwei Chargen:
+L = 27,8 mm mit dunkler, blaugrüner Lötstoppmaske, die beiden anderen mit hellerer.
+Die Messung zeigt dazu passend ein um etwa 3 % unterschiedliches effektives
+$\varepsilon_r$ (siehe [`docs/messung.md`](../docs/messung.md)). Für einen sauberen
+Vergleich gehören alle Varianten auf **einen gemeinsamen Nutzen**.

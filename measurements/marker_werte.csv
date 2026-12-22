@@ -1,0 +1,7 @@
+# S11-Messung R&S ZNL6, 22.12.2026, 1-Port-OSM (ZN-Z135), 2-3 GHz, 1001 Pkt, IFBW 1 kHz, -10 dBm
+# Werte von den Markern abgelesen (M1 = Minimum, M2/M3 = -10-dB-Grenzen)
+L_mm,charge,messung,f_min_GHz,s11_min_dB,f_m10_links_GHz,f_m10_rechts_GHz,bandbreite_MHz,Z_re_ohm,Z_im_ohm
+29.2,hell,1,2.301000,-21.4,2.281347,2.321609,40.3,42.927,2.926
+28.5,hell,1,2.350800,-20.3,2.331900,2.372000,40.1,45.519,5.829
+28.5,hell,2,2.351000,-23.5,2.331697,2.370872,39.2,,
+27.8,dunkel,1,2.441000,-13.5,2.426426,2.460070,33.6,34.566,9.910
